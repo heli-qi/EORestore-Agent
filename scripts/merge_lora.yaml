@@ -1,0 +1,20 @@
+# Merge the perception LoRA (weights/perception_lora) into Qwen3.5-9B and export the full model
+# that scripts/serve_perception.sh serves. This is the LLaMA-Factory export we ran for the paper:
+# LLaMA-Factory commit ff6d4d1 (see envs/eorestore-merge.txt), the same base revision and template.
+# The export also writes the chat template that sglang uses, so do not merge with another tool.
+#
+#   conda run -n eorestore-merge llamafactory-cli export scripts/merge_lora.yaml
+#
+# Run it from the repository root. The merge runs on the CPU; the merged model takes about
+# 18 GB on disk.
+model_name_or_path: Qwen/Qwen3.5-9B
+model_revision: c202236235762e1c871ad0ccb60c8ee5ba337b9a
+adapter_name_or_path: weights/perception_lora
+template: qwen3_5_nothink
+finetuning_type: lora
+trust_remote_code: true
+
+export_dir: weights/perception_merged
+export_size: 5
+export_device: cpu
+export_legacy_format: false

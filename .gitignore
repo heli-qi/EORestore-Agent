@@ -1,0 +1,13 @@
+# fetched by scripts/setup_third_party.sh and scripts/download_weights.py
+/third_party/
+/weights/
+# huggingface_hub's download metadata (download_weights.py fetch) and the README's data download
+/.cache/
+/data/
+# outputs
+/results/
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+*.egg-info/

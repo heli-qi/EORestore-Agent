@@ -1,0 +1,15 @@
+Applied by scripts/setup_third_party.sh to FunSR at 58d3c985320e0b2fab6e0e9ab25b476f080a4d1a.
+The neck checks that its input has the size of the training crops; the position embedding is
+interpolated to other sizes anyway, so the check is removed to restore tiles of any size.
+
+--- a/models/transformer_neck.py
++++ b/models/transformer_neck.py
+@@ -78,7 +78,7 @@
+         B, C, H, W = x[0].shape
+ 
+         if self.has_pe:
+-            assert W == self.pos_embed.shape[-1]
++            # assert W == self.pos_embed.shape[-1]
+             x_with_pe = []
+             for x_tmp in x:
+                 b_tmp, c_tmp, h_tmp, w_tmp = x_tmp.shape

@@ -1,0 +1,18 @@
+Applied by scripts/setup_third_party.sh to RSDformer at 8182558d9bf42e211a588fa0a3bef526bca4f8b5.
+thop is only used to count operations and is not installed in eorestore-haze, so its import is
+made optional.
+
+--- a/RSDformer.py
++++ b/RSDformer.py
+@@ -3,7 +3,10 @@
+ import torch.nn.functional as F
+ from einops import rearrange
+ import numbers
+-from thop import profile
++try:
++    from thop import profile  # noqa: F401
++except ImportError:
++    profile = None
+ 
+ def to_3d(x):
+     return rearrange(x, 'b c h w -> b (h w) c')
